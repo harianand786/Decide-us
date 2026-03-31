@@ -1,0 +1,242 @@
+/*
+|--------------------------------------------------------------------------
+| THEME 3: MINIMAL GLASS
+| Vibe: Airy, Floating, Modern Tech/SaaS Aesthetic
+| Fonts: Plus Jakarta Sans (headings) + outfit (body)
+|--------------------------------------------------------------------------
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Outfit:wght@300;400;500&display=swap');
+
+[data-theme="theme-glass"],
+[data-theme="theme-glass"] body {
+    /* ── Color Palette ── */
+    --theme-bg:          #F0F2F8;
+    --theme-bg-alt:      #E8EBF5;
+    --theme-surface:     rgba(255, 255, 255, 0.72);
+    --theme-border:      rgba(255, 255, 255, 0.60);
+    --theme-border-hard: rgba(0, 0, 0, 0.07);
+    --theme-text:        #1B1E35;
+    --theme-text-muted:  #6B7299;
+    --theme-accent:      #6366F1;
+    --theme-accent-2:    #8B5CF6;
+    --theme-accent-grad: linear-gradient(135deg, #6366F1, #8B5CF6);
+    --theme-btn-bg:      var(--theme-accent-grad);
+    --theme-btn-text:    #FFFFFF;
+    --theme-nav-bg:      rgba(240, 242, 248, 0.75);
+    --theme-nav-text:    #1B1E35;
+    --theme-footer-bg:   #E4E8F4;
+
+    /* ── Typography (Friendly, Geometric) ── */
+    --theme-font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --theme-font-body:    'Outfit', system-ui, sans-serif;
+    --theme-heading-weight:  700;
+    --theme-letter-spacing:  -0.02em;
+
+    /* ── Layout & Spacing ── */
+    --theme-section-py:   90px;
+    --theme-radius:       16px;
+    --theme-radius-btn:   50px;
+    --theme-radius-card:  20px;
+
+    /* ── Shadows (Multi-layered, Diffuse, 3D Float) ── */
+    --theme-shadow-sm:    0 2px 8px rgba(99,102,241,0.08), 0 1px 3px rgba(0,0,0,0.05);
+    --theme-shadow-md:    0 8px 32px rgba(99,102,241,0.12), 0 2px 8px rgba(0,0,0,0.06);
+    --theme-shadow-lg:    0 20px 60px rgba(99,102,241,0.18), 0 8px 20px rgba(0,0,0,0.08);
+
+    /* ── Transitions ── */
+    --theme-transition:   all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Background decorative blobs ── */
+[data-theme="theme-glass"] body {
+    font-family: var(--theme-font-body);
+    background-color: var(--theme-bg);
+    background-image:
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(99,102,241,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 35% at 20% 80%, rgba(139,92,246,0.08) 0%, transparent 70%);
+    color: var(--theme-text);
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+[data-theme="theme-glass"] h1,
+[data-theme="theme-glass"] h2,
+[data-theme="theme-glass"] h3,
+[data-theme="theme-glass"] h4,
+[data-theme="theme-glass"] h5,
+[data-theme="theme-glass"] h6 {
+    font-family: var(--theme-font-heading);
+    font-weight: var(--theme-heading-weight);
+    color: var(--theme-text);
+    letter-spacing: var(--theme-letter-spacing);
+}
+
+/* ── Navbar: glassmorphism ── */
+[data-theme="theme-glass"] #globalNavbar {
+    background: rgba(240,242,248,0.75) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid var(--theme-border) !important;
+    box-shadow: 0 4px 20px rgba(99,102,241,0.08) !important;
+}
+[data-theme="theme-glass"] #globalNavbar.scrolled {
+    background: rgba(240,242,248,0.9) !important;
+    box-shadow: 0 4px 25px rgba(99,102,241,0.12) !important;
+}
+[data-theme="theme-glass"] #globalNavbar .nav-link,
+[data-theme="theme-glass"] #globalNavbar.navbar-transparent .nav-link,
+[data-theme="theme-glass"] #globalNavbar.scrolled .nav-link {
+    color: var(--theme-text) !important;
+    text-shadow: none !important;
+    font-weight: 500;
+    font-family: var(--theme-font-body);
+    letter-spacing: 0;
+    font-size: 0.88rem;
+    opacity: 0.8;
+}
+[data-theme="theme-glass"] #globalNavbar .nav-link:hover {
+    color: var(--theme-accent) !important;
+    opacity: 1 !important;
+}
+[data-theme="theme-glass"] #globalNavbar .navbar-brand span {
+    color: var(--theme-text) !important;
+    font-family: var(--theme-font-heading) !important;
+    font-weight: 700;
+    font-size: 1.3rem !important;
+}
+
+/* Pill active indicator on nav */
+[data-theme="theme-glass"] .nav-link.active {
+    color: var(--theme-accent) !important;
+    opacity: 1 !important;
+}
+[data-theme="theme-glass"] .nav-link::after { display: none !important; }
+
+/* ── Sections ── */
+[data-theme="theme-glass"] .section {
+    padding: var(--theme-section-py) 0;
+    background-color: transparent;
+}
+
+/* ── Section title ── */
+[data-theme="theme-glass"] .section-title {
+    font-size: 2.8rem;
+    letter-spacing: -0.03em;
+}
+[data-theme="theme-glass"] .section-title::after {
+    background: var(--theme-accent-grad);
+    height: 3px;
+    border-radius: 2px;
+}
+
+/* ── Buttons: Pill shaped gradient ── */
+[data-theme="theme-glass"] .btn-premium {
+    background: var(--theme-accent-grad);
+    border: none;
+    color: #fff;
+    border-radius: var(--theme-radius-btn);
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 12px 32px;
+    font-size: 0.9rem;
+    font-family: var(--theme-font-body);
+    font-weight: 500;
+    transition: var(--theme-transition);
+    box-shadow: 0 4px 15px rgba(99,102,241,0.3);
+    position: relative;
+    overflow: hidden;
+}
+[data-theme="theme-glass"] .btn-premium::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #8B5CF6, #6366F1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+[data-theme="theme-glass"] .btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99,102,241,0.4);
+    color: #fff;
+}
+[data-theme="theme-glass"] .btn-premium:hover::before { opacity: 1; }
+
+/* ── Light button variant ── */
+[data-theme="theme-glass"] .btn-premium.light-btn {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    box-shadow: none;
+}
+
+/* ── Cards: Glassmorphism floating ── */
+[data-theme="theme-glass"] .premium-card {
+    background: var(--theme-surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--theme-radius-card);
+    box-shadow: var(--theme-shadow-md);
+    transition: var(--theme-transition);
+}
+[data-theme="theme-glass"] .premium-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: var(--theme-shadow-lg);
+    border-color: rgba(99,102,241,0.3);
+}
+
+/* ── Hero ── */
+[data-theme="theme-glass"] .hero {
+    background-color: var(--theme-bg);
+}
+[data-theme="theme-glass"] .hero-title {
+    font-size: clamp(2.8rem, 6vw, 6rem);
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    background: var(--theme-accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+[data-theme="theme-glass"] .hero-subtitle {
+    color: var(--theme-text-muted);
+    letter-spacing: 0;
+    font-size: 1.1rem;
+    font-family: var(--theme-font-body);
+    font-weight: 400;
+    text-transform: none;
+}
+
+/* ── Background blobs inside hero ── */
+[data-theme="theme-glass"] .bg-shape { opacity: 0.35; }
+[data-theme="theme-glass"] .shape-1 { background: var(--theme-accent); }
+[data-theme="theme-glass"] .shape-2 { background: var(--theme-accent-2); }
+
+/* ── Phoenix overlay tinted ── */
+[data-theme="theme-glass"] .phoenix-overlay {
+    background: linear-gradient(135deg, rgba(99,102,241,0.35) 0%, rgba(139,92,246,0.15) 100%);
+}
+
+/* ── Gallery overlay ── */
+[data-theme="theme-glass"] .gallery-overlay {
+    background: rgba(27, 30, 53, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+/* ── Footer ── */
+[data-theme="theme-glass"] .premium-footer {
+    background-color: var(--theme-footer-bg);
+    border-top: 1px solid var(--theme-border-hard);
+}
+[data-theme="theme-glass"] .footer-logo { color: var(--theme-text); font-family: var(--theme-font-heading); font-weight: 700; }
+[data-theme="theme-glass"] .footer-link { color: var(--theme-text-muted); }
+[data-theme="theme-glass"] .footer-link:hover { color: var(--theme-accent); }
+
+/* ── Service Icon ── */
+[data-theme="theme-glass"] .service-icon { color: var(--theme-accent); }
+
+/* ── Text helpers ── */
+[data-theme="theme-glass"] .text-muted { color: var(--theme-text-muted) !important; }
+[data-theme="theme-glass"] p { color: var(--theme-text-muted); }

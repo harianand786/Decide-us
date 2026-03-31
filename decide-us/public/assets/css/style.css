@@ -1,0 +1,842 @@
+/* 
+Theme: Royal White + gold
+Mood: Luxury, Minimal, Cinematic, Elegant 
+*/
+
+/* Theme variables framework */
+:root, [data-theme="theme-light"] {
+  --primary-bg: #FFFFFF;
+  --accent-gold: #D4AF37;
+  --flame-orange: #FF6B00;
+  --deep-red: #8B0000;
+  --text-dark: #222222;
+  --text-muted: #555555;
+  --bg-light: #F9F9F9;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="theme-dark"] {
+  --primary-bg: #121212;
+  --accent-gold: #bb86fc;
+  --flame-orange: #7c3aed;
+  --deep-red: #3700b3;
+  --text-dark: #f8f9fa;
+  --text-muted: #adb5bd;
+  --bg-light: #1e1e1e;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="theme-retro"] {
+  --primary-bg: #1A1A1A;
+  --accent-gold: #D4AF37;
+  --flame-orange: #f2c94c;
+  --deep-red: #8c7322;
+  --text-dark: #F0E6D2;
+  --text-muted: #A89454;
+  --bg-light: #242424;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background-color: var(--primary-bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(#FFFFFF);
+}
+
+/* Typography styles */
+.display-1,
+.display-2,
+.display-3 {
+  font-family: var(--font-heading);
+  letter-spacing: -1px;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Utilities */
+.transition-smooth {
+  transition: var(--transition-smooth);
+}
+
+.opacity-75 {
+  opacity: 0.75;
+}
+
+.hover-opacity-100:hover {
+  opacity: 1;
+}
+
+/* Sticky Transparent Navbar */
+.navbar {
+  transition: var(--transition-smooth);
+  padding: 1.5rem 0;
+  z-index: 1040;
+}
+
+.navbar.scrolled {
+  background: rgba(240, 238, 238, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 0;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* White text for transparent state on home/portfolio, dark text on scrolled */
+.navbar:not(.scrolled) .navbar-brand,
+.navbar:not(.scrolled) .nav-link {
+  color: #242222e0 !important;
+  text-shadow: 0 2px 4px rgba(189, 183, 183, 0.5);
+}
+
+/* Always use dark text on internal pages if it instantly has .scrolled */
+body:not(:has(.hero, .portfolio-hero)) .navbar:not(.scrolled) .navbar-brand,
+body:not(:has(.hero, .portfolio-hero)) .navbar:not(.scrolled) .nav-link,
+.navbar.scrolled .navbar-brand,
+.navbar.scrolled .nav-link {
+  color: #201e1e !important;
+  text-shadow: none;
+}
+
+.navbar-brand {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: 0;
+  left: 50%;
+  background-color: var(--accent-gold);
+  transition: var(--transition-smooth);
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Premium Buttons */
+.btn-premium {
+  background-color: transparent;
+  border: 1px solid var(--accent-gold);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 12px 32px;
+  border-radius: 0;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, var(--accent-gold), var(--flame-orange));
+  z-index: -1;
+  transition: var(--transition-smooth);
+  opacity: 0;
+}
+
+.btn-premium:hover {
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn-premium:hover::before {
+  opacity: 1;
+}
+
+.btn-premium.light-btn {
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn-premium.light-btn:hover {
+  border-color: transparent;
+}
+
+.btn-solid {
+  background: var(--text-dark);
+  border: 1px solid var(--text-dark);
+  color: #fff;
+}
+
+.btn-solid:hover {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #fff;
+}
+
+/* Hero Section (Homepage) */
+.hero {
+  height: 100vh;
+  min-height: 800px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-color: var(--bg-light);
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* Portfolio Fullscreen Hero with Slideshow */
+.portfolio-hero {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.slideshow-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  /* Soft fade transition between slides, smooth scale transition */
+  transition: opacity 1.5s ease-in-out, transform 20s linear;
+  transform: scale(1);
+  will-change: opacity, transform;
+}
+
+/* Active slide gets the Ken Burns slow zoom */
+.slide.active {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* Subtle Phoenix Gradient Overlay */
+.phoenix-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Blend Royal White, Deep Red, Flame Orange over black */
+  background: linear-gradient(135deg, rgba(34, 34, 34, 0.6) 0%, rgba(139, 0, 0, 0.2) 50%, rgba(255, 107, 0, 0.1) 100%);
+  z-index: 1;
+}
+
+/* Mouse Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: #fff;
+  text-align: center;
+  opacity: 0.7;
+  transition: opacity 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+  will-change: opacity, color;
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+  color: var(--accent-gold);
+}
+
+.mouse {
+  width: 26px;
+  height: 40px;
+  border: 2px solid #fff;
+  border-radius: 20px;
+  position: relative;
+  margin: 0 auto;
+}
+
+.mouse::before {
+  content: '';
+  width: 4px;
+  height: 8px;
+  background: #fff;
+  border-radius: 2px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollAnim 1.5s infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes scrollAnim {
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, 15px);
+    opacity: 0;
+  }
+}
+
+.scroll-indicator i {
+  animation: pulse 2s infinite;
+  will-change: transform;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Subtle flame-inspired background shapes */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.15;
+}
+
+.shape-1 {
+  width: 600px;
+  height: 600px;
+  background: var(--accent-gold);
+  top: -100px;
+  right: -100px;
+}
+
+.shape-2 {
+  width: 400px;
+  height: 400px;
+  background: var(--flame-orange);
+  bottom: 10%;
+  left: -100px;
+}
+
+/* Gold animated line under headings */
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-gold), transparent);
+  bottom: -15px;
+  left: 0;
+  transition: width 0.5s ease;
+}
+
+.section-title-center::after {
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  width: 100px;
+}
+.hero-title {
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* Portfolio Fullscreen Hero with Slideshow */
+.portfolio-hero {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.slideshow-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  /* Soft fade transition between slides, smooth scale transition */
+  transition: opacity 1.5s ease-in-out, transform 20s linear;
+  transform: scale(1);
+  will-change: opacity, transform;
+}
+
+/* Active slide gets the Ken Burns slow zoom */
+.slide.active {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* Subtle Phoenix Gradient Overlay */
+.phoenix-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Blend Royal White, Deep Red, Flame Orange over black */
+  background: linear-gradient(135deg, rgba(34, 34, 34, 0.6) 0%, rgba(139, 0, 0, 0.2) 50%, rgba(255, 107, 0, 0.1) 100%);
+  z-index: 1;
+}
+
+/* Mouse Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: #fff;
+  text-align: center;
+  opacity: 0.7;
+  transition: opacity 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+  will-change: opacity, color;
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+  color: var(--accent-gold);
+}
+
+.mouse {
+  width: 26px;
+  height: 40px;
+  border: 2px solid #fff;
+  border-radius: 20px;
+  position: relative;
+  margin: 0 auto;
+}
+
+.mouse::before {
+  content: '';
+  width: 4px;
+  height: 8px;
+  background: #fff;
+  border-radius: 2px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollAnim 1.5s infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes scrollAnim {
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, 15px);
+    opacity: 0;
+  }
+}
+
+.scroll-indicator i {
+  animation: pulse 2s infinite;
+  will-change: transform;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Subtle flame-inspired background shapes */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.15;
+}
+
+.shape-1 {
+  width: 600px;
+  height: 600px;
+  background: var(--accent-gold);
+  top: -100px;
+  right: -100px;
+}
+
+.shape-2 {
+  width: 400px;
+  height: 400px;
+  background: var(--flame-orange);
+  bottom: 10%;
+  left: -100px;
+}
+
+/* Gold animated line under headings */
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-gold), transparent);
+  bottom: -15px;
+  left: 0;
+  transition: width 0.5s ease;
+}
+
+.section-title-center::after {
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  width: 100px;
+}
+
+.section:hover .section-title::after {
+  width: 100px;
+}
+
+.section:hover .section-title-center::after {
+  width: 150px;
+}
+
+/* Sections */
+.section {
+  padding: 100px 0;
+}
+
+/* Cards & Gallery */
+.premium-card {
+  background: var(--primary-bg);
+  border: none;
+  border-radius: 0;
+  transition: var(--transition-smooth);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+  height: 100%;
+}
+
+.premium-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 50px rgba(212, 175, 55, 0.15);
+  /* Soft gold shadow depth */
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.gallery-img {
+  transition: opacity 0.3s ease-out, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: opacity, transform;
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.05);
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+  will-change: opacity, visibility;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gallery-title {
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  transition-delay: 0.1s;
+  letter-spacing: 2px;
+  will-change: opacity, transform;
+}
+
+.gallery-item:hover .gallery-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Services */
+.service-icon {
+  font-size: 2.5rem;
+  color: var(--accent-gold);
+  margin-bottom: 1.5rem;
+}
+
+/* Footer */
+.premium-footer {
+  background-color: var(--bg-light);
+  padding: 80px 0 30px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.footer-logo {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.footer-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  will-change: color;
+}
+
+.footer-link:hover {
+  color: var(--accent-gold);
+}
+
+/* Scroll Fade Animations */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.simple-fade-in { animation: simpleFadeIn 1.5s ease-in-out; }
+@keyframes simpleFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive spacing & Layouts */
+@media (max-width: 1024px) {
+  .section { padding: 80px 0; }
+  .hero-title { font-size: clamp(3rem, 5vw, 5rem); }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 60px 0; }
+  .hero-title { font-size: 2.5rem; }
+  .gallery-item { margin-bottom: 20px; }
+  .btn-premium { padding: 10px 24px; font-size: 0.85rem; }
+}
+
+@media (max-width: 480px) {
+  .section { padding: 40px 0; }
+  .hero-title { font-size: 2rem; margin-bottom: 1rem; }
+  .hero-subtitle { font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 1.5rem; }
+  .section-title { font-size: 1.8rem; margin-bottom: 2rem; }
+  .premium-footer { padding: 50px 0 20px; text-align: center; }
+  .footer-logo { font-size: 1.5rem; margin-bottom: 15px; }
+}
+
+/* ────────────────────────────────────────────────
+   Mobile Layout Fixes (Follow-up)
+───────────────────────────────────────────────── */
+
+/* Hero Actions (Mobile Stack) */
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+@media (max-width: 576px) {
+    .hero-actions {
+        flex-direction: column;
+    }
+    .hero-actions .btn {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 !important;
+    }
+}
+
+/* Portfolio Filters (Mobile Horizontal Scroll) */
+.portfolio-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    justify-content: center;
+    gap: 32px;
+    padding-bottom: 5px;
+    margin: 0;
+    list-style: none;
+}
+
+.portfolio-filters::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.portfolio-filters .list-inline-item {
+    margin: 0 !important;
+}
+
+@media (max-width: 768px) {
+    .portfolio-filters {
+        justify-content: flex-start;
+        padding-left: 20px;
+        padding-right: 20px;
+        gap: 24px;
+    }
+}

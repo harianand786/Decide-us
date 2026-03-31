@@ -1,0 +1,140 @@
+/*
+|--------------------------------------------------------------------------
+| THEME 1: CLASSIC STUDIO
+| Vibe: Timeless, Trustworthy, Elegant Photography Portfolio
+| Fonts: Playfair Display (headings) + Poppins (body)
+|--------------------------------------------------------------------------
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+[data-theme="theme-classic"],
+[data-theme="theme-classic"] body {
+    /* ── Color Palette ── */
+    --theme-bg:          #FFFFFF;
+    --theme-bg-alt:      #F9F9F9;
+    --theme-surface:     #FFFFFF;
+    --theme-border:      rgba(0, 0, 0, 0.08);
+    --theme-text:        #1a1a1a;
+    --theme-text-muted:  #6c757d;
+    --theme-accent:      #D4AF37;
+    --theme-accent-2:    #8B0000;
+    --theme-btn-bg:      #1a1a1a;
+    --theme-btn-text:    #FFFFFF;
+    --theme-btn-hover:   #D4AF37;
+    --theme-nav-bg:      rgba(255,255,255,0.95);
+    --theme-nav-text:    #1a1a1a;
+    --theme-footer-bg:   #F2F2F2;
+
+    /* ── Typography ── */
+    --theme-font-heading: 'Playfair Display', Georgia, serif;
+    --theme-font-body:    'Poppins', system-ui, sans-serif;
+    --theme-heading-weight:  600;
+    --theme-letter-spacing:  0.02em;
+
+    /* ── Layout & Spacing ── */
+    --theme-section-py:   100px;
+    --theme-radius:       0px;
+    --theme-radius-btn:   0px;
+    --theme-radius-card:  0px;
+
+    /* ── Shadows ── */
+    --theme-shadow-sm:    0 2px 8px rgba(0,0,0,0.06);
+    --theme-shadow-md:    0 8px 30px rgba(0,0,0,0.08);
+    --theme-shadow-lg:    0 20px 60px rgba(0,0,0,0.10);
+
+    /* ── Transitions ── */
+    --theme-transition:   all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="theme-classic"] body {
+    font-family: var(--theme-font-body);
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+[data-theme="theme-classic"] h1,
+[data-theme="theme-classic"] h2,
+[data-theme="theme-classic"] h3,
+[data-theme="theme-classic"] h4,
+[data-theme="theme-classic"] h5,
+[data-theme="theme-classic"] h6 {
+    font-family: var(--theme-font-heading);
+    font-weight: var(--theme-heading-weight);
+    color: var(--theme-text);
+    letter-spacing: var(--theme-letter-spacing);
+}
+
+/* ── Navbar ── */
+[data-theme="theme-classic"] #globalNavbar.scrolled {
+    background: #0a0a0a !important;
+}
+
+/* ── Sections ── */
+[data-theme="theme-classic"] .section {
+    padding: var(--theme-section-py) 0;
+    background-color: var(--theme-bg);
+}
+
+[data-theme="theme-classic"] .section:nth-child(even) {
+    background-color: var(--theme-bg-alt);
+}
+
+/* ── Buttons ── */
+[data-theme="theme-classic"] .btn-premium {
+    background: transparent;
+    border: 1px solid var(--theme-accent);
+    color: var(--theme-text);
+    border-radius: var(--theme-radius-btn);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 12px 36px;
+    font-size: 0.82rem;
+    font-family: var(--theme-font-body);
+    position: relative;
+    overflow: hidden;
+    transition: var(--theme-transition);
+}
+
+[data-theme="theme-classic"] .btn-premium::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, var(--theme-accent), var(--theme-accent-2));
+    opacity: 0;
+    transition: var(--theme-transition);
+}
+
+[data-theme="theme-classic"] .btn-premium:hover { color: #fff; border-color: transparent; }
+[data-theme="theme-classic"] .btn-premium:hover::before { opacity: 1; }
+
+/* ── Cards & Premium Card ── */
+[data-theme="theme-classic"] .premium-card {
+    background: var(--theme-surface);
+    border: none;
+    border-radius: var(--theme-radius-card);
+    box-shadow: var(--theme-shadow-sm);
+    transition: var(--theme-transition);
+}
+
+[data-theme="theme-classic"] .premium-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 50px rgba(212,175,55,0.15);
+}
+
+/* ── Footer ── */
+[data-theme="theme-classic"] .premium-footer {
+    background-color: var(--theme-footer-bg);
+    border-top: 1px solid var(--theme-border);
+}
+
+[data-theme="theme-classic"] .footer-logo,
+[data-theme="theme-classic"] .footer-link { color: var(--theme-text-muted); }
+[data-theme="theme-classic"] .footer-link:hover { color: var(--theme-accent); }
+
+/* ── Section Title Underline ── */
+[data-theme="theme-classic"] .section-title::after {
+    background: linear-gradient(90deg, var(--theme-accent), transparent);
+}

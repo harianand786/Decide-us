@@ -1,0 +1,586 @@
+/*
+|--------------------------------------------------------------------------
+| THEME 2: MONOCHROMATIC EDITORIAL BRUTALISM
+| Concept: Pitch black, stark B&W, massive serif/sans typography
+| Vibe: Avant-garde fashion, museum, high-end editorial
+|--------------------------------------------------------------------------
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;1,300;1,400&display=swap');
+
+/* ─── Global Reset for Brutalism Theme ─── */
+.theme-brutalism *,
+.theme-brutalism *::before,
+.theme-brutalism *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ─── Root Variables ─── */
+.theme-brutalism {
+    --b-black:       #000000;
+    --b-white:       #FFFFFF;
+    --b-off-white:   #F5F5F3;
+    --b-gray:        #888888;
+    --b-mid:         #444444;
+    --b-accent:      #FFFFFF;
+
+    --b-font-display: 'Bebas Neue', 'Arial Black', sans-serif;
+    --b-font-heading: 'Playfair Display', Georgia, serif;
+    --b-font-body:    'Inter', system-ui, sans-serif;
+
+    --b-transition:  all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Body ─── */
+.theme-brutalism body,
+body.theme-brutalism {
+    background-color: var(--b-black);
+    color: var(--b-white);
+    font-family: var(--b-font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Typography ─── */
+.theme-brutalism h1,
+.theme-brutalism h2,
+.theme-brutalism h3,
+.theme-brutalism h4 {
+    font-family: var(--b-font-display);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--b-white);
+    text-transform: uppercase;
+}
+
+.theme-brutalism .serif-heading {
+    font-family: var(--b-font-heading);
+    font-weight: 300;
+    font-style: italic;
+    text-transform: none;
+    line-height: 1.1;
+}
+
+/* ─── Navbar ─── */
+.theme-brutalism .b-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    background: transparent;
+    mix-blend-mode: normal;
+}
+
+.theme-brutalism .b-nav-logo {
+    font-family: var(--b-font-body);
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--b-white);
+    text-decoration: none;
+}
+
+.theme-brutalism .b-nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+.theme-brutalism .b-nav-links a {
+    font-family: var(--b-font-body);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    transition: var(--b-transition);
+}
+
+.theme-brutalism .b-nav-links a:hover { color: var(--b-white); }
+
+/* ─── Hero ─── */
+.theme-brutalism .b-hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--b-black);
+}
+
+.theme-brutalism .b-hero-bg-text {
+    position: absolute;
+    font-family: var(--b-font-display);
+    font-size: clamp(120px, 22vw, 280px);
+    letter-spacing: -0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.08);
+    user-select: none;
+    line-height: 0.85;
+    text-transform: uppercase;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    z-index: 1;
+}
+
+.theme-brutalism .b-hero-image {
+    position: relative;
+    z-index: 2;
+    width: 38vw;
+    max-width: 520px;
+    aspect-ratio: 2/3;
+    background: #1a1a1a;
+    overflow: hidden;
+}
+
+.theme-brutalism .b-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+}
+
+.theme-brutalism .b-hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-brutalism .b-hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.25);
+    animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.6); }
+}
+
+/* ─── Image Grid (Zero Gap) ─── */
+.theme-brutalism .b-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+}
+
+.theme-brutalism .b-grid-item {
+    position: relative;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    background: #111;
+    cursor: pointer;
+}
+
+.theme-brutalism .b-grid-item:nth-child(2) { aspect-ratio: 1/1.3; }
+.theme-brutalism .b-grid-item:nth-child(5) { aspect-ratio: 1/0.7; }
+
+.theme-brutalism .b-grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.6s ease, transform 0.6s ease;
+}
+
+.theme-brutalism .b-grid-item:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+}
+
+.theme-brutalism .b-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 30px;
+    opacity: 0;
+    transition: var(--b-transition);
+}
+
+.theme-brutalism .b-grid-item:hover .b-grid-overlay { opacity: 1; }
+
+.theme-brutalism .b-grid-category {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 8px;
+}
+
+.theme-brutalism .b-grid-title {
+    font-family: var(--b-font-heading);
+    font-style: italic;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--b-white);
+    line-height: 1;
+}
+
+/* ─── Statement Section ─── */
+.theme-brutalism .b-statement {
+    padding: clamp(60px, 10vw, 140px) 48px;
+    background: var(--b-black);
+    text-align: left;
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.theme-brutalism .b-statement-text {
+    font-family: var(--b-font-display);
+    font-size: clamp(3rem, 8vw, 9.5rem);
+    line-height: 0.88;
+    color: var(--b-white);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+}
+
+.theme-brutalism .b-statement-text em {
+    font-style: italic;
+    font-family: var(--b-font-heading);
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+}
+
+/* ─── Filter Bar (Portfolio) ─── */
+.theme-brutalism .b-filter-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 48px;
+}
+
+.theme-brutalism .b-filter-btn {
+    background: none;
+    border: none;
+    padding: 18px 28px;
+    font-family: var(--b-font-body);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    cursor: pointer;
+    position: relative;
+    transition: var(--b-transition);
+}
+
+.theme-brutalism .b-filter-btn.active,
+.theme-brutalism .b-filter-btn:hover { color: var(--b-white); }
+
+.theme-brutalism .b-filter-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--b-white);
+}
+
+/* ─── Sections ─── */
+.theme-brutalism .b-section {
+    padding: clamp(60px, 10vw, 140px) 48px;
+}
+
+/* ─── Team Card ─── */
+.theme-brutalism .b-team-card {
+    background: none;
+    border: none;
+}
+
+.theme-brutalism .b-team-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #1a1a1a;
+    overflow: hidden;
+    margin-bottom: 20px;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.theme-brutalism .b-team-card:hover .b-team-photo { filter: grayscale(0%); }
+
+.theme-brutalism .b-team-name {
+    font-family: var(--b-font-heading);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--b-white);
+    margin-bottom: 6px;
+}
+
+.theme-brutalism .b-team-role {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+}
+
+/* ─── Stats Bar ─── */
+.theme-brutalism .b-stats {
+    display: flex;
+    padding: 0 48px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.theme-brutalism .b-stat {
+    flex: 1;
+    padding: 40px 0;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+}
+
+.theme-brutalism .b-stat:last-child { border-right: none; }
+
+.theme-brutalism .b-stat-num {
+    font-family: var(--b-font-display);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    color: var(--b-white);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.theme-brutalism .b-stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+}
+
+/* ─── Contact Form ─── */
+.theme-brutalism .b-input {
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding: 16px 0;
+    width: 100%;
+    font-family: var(--b-font-body);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--b-white);
+    outline: none;
+    transition: border-color 0.3s ease;
+    margin-bottom: 32px;
+}
+
+.theme-brutalism .b-input::placeholder { color: rgba(255,255,255,0.25); }
+.theme-brutalism .b-input:focus { border-bottom-color: rgba(255,255,255,0.6); }
+
+.theme-brutalism .b-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--b-white);
+    font-family: var(--b-font-body);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 48px;
+    cursor: pointer;
+    transition: var(--b-transition);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.theme-brutalism .b-btn:hover {
+    background: var(--b-white);
+    color: var(--b-black);
+}
+
+.theme-brutalism .b-btn-filled {
+    background: var(--b-white);
+    color: var(--b-black);
+}
+
+.theme-brutalism .b-btn-filled:hover {
+    background: none;
+    color: var(--b-white);
+}
+
+/* ─── Footer ─── */
+.theme-brutalism .b-footer {
+    padding: 60px 48px 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.theme-brutalism .b-footer-brand {
+    font-family: var(--b-font-display);
+    font-size: clamp(4rem, 12vw, 14rem);
+    line-height: 0.85;
+    color: rgba(255,255,255,0.06);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    user-select: none;
+    margin-bottom: 40px;
+}
+
+.theme-brutalism .b-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.25);
+}
+
+.theme-brutalism .b-footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+
+.theme-brutalism .b-footer-links a {
+    color: rgba(255,255,255,0.25);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.theme-brutalism .b-footer-links a:hover { color: var(--b-white); }
+
+/* ─── Placeholder images ─── */
+.theme-brutalism .placeholder-img {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-brutalism .placeholder-img span {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.12);
+}
+
+/* ─── Responsive Adjustments ─── */
+@media (min-width: 1025px) {
+    .theme-brutalism .b-menu-toggle { display: none; }
+}
+
+@media (max-width: 1024px) {
+    .theme-brutalism .b-nav { padding: 20px 24px; }
+    
+    .theme-brutalism .b-menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: var(--b-white);
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 102;
+    }
+    
+    .theme-brutalism .b-nav-links {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--b-black);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+        z-index: 101;
+    }
+    
+    .theme-brutalism .b-nav-links.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .theme-brutalism .b-nav-links a { font-size: 1.2rem; }
+    
+    .theme-brutalism .b-grid { grid-template-columns: repeat(2, 1fr); }
+    .theme-brutalism .b-section, .theme-brutalism .b-statement { padding: 80px 24px; }
+    .theme-brutalism .b-statement-text { font-size: clamp(2.5rem, 6vw, 5rem); }
+}
+
+@media (max-width: 768px) {
+    .theme-brutalism .b-grid { grid-template-columns: 1fr; }
+    .theme-brutalism .b-grid-item:nth-child(n) { aspect-ratio: 4/3; }
+    .theme-brutalism .b-hero-bg-text { font-size: clamp(50px, 15vw, 90px); }
+    .theme-brutalism .b-hero-image { width: 75vw; aspect-ratio: 3/4; }
+    .theme-brutalism .b-stats { flex-direction: column; padding: 0 24px; }
+    .theme-brutalism .b-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 30px 0; }
+    .theme-brutalism .b-stat:last-child { border-bottom: none; }
+    .theme-brutalism .b-footer { padding: 40px 24px 20px; }
+    .theme-brutalism .b-footer-brand { font-size: clamp(2.5rem, 10vw, 5rem); margin-bottom: 30px; }
+    .theme-brutalism .b-footer-bottom { flex-direction: column; gap: 20px; align-items: flex-start; }
+    .theme-brutalism .b-footer-links { flex-wrap: wrap; gap: 15px; }
+}
+
+/* Responsive Grid utility classes */
+.b-responsive-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+@media (min-width: 769px) {
+    .b-responsive-grid-2 { grid-template-columns: 1fr 1fr; }
+}
+
+/* Service Block Classes replacing Inline Styles */
+.b-service-left {
+    border-right: 1px solid rgba(255,255,255,0.06);
+    padding-right: 60px;
+}
+.b-service-right {
+    padding-left: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+@media (max-width: 768px) {
+    .b-service-left { 
+        border-right: none; 
+        padding-right: 0; 
+        padding-bottom: 40px; 
+        border-bottom: 1px solid rgba(255,255,255,0.06); 
+    }
+    .b-service-right { 
+        padding-left: 0; 
+        padding-top: 40px; 
+    }
+    
+    /* Generic override to collapse inline grids to a single column */
+    [style*="display:grid"], [style*="display: grid"] {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+}

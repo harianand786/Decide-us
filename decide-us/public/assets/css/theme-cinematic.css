@@ -1,0 +1,230 @@
+/*
+|--------------------------------------------------------------------------
+| THEME 2: CINEMATIC DARK
+| Vibe: Dramatic, Exclusive, High-end Photography (Apple / Vogue Aesthetic)
+| Fonts: Cormorant Garamond (headings) + Inter (body - ultra clean)
+|--------------------------------------------------------------------------
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+[data-theme="theme-cinematic"],
+[data-theme="theme-cinematic"] body {
+    /* ── Color Palette ── */
+    --theme-bg:          #080808;
+    --theme-bg-alt:      #0f0f0f;
+    --theme-surface:     rgba(255, 255, 255, 0.03);
+    --theme-border:      rgba(255, 255, 255, 0.07);
+    --theme-text:        #E8E6E0;
+    --theme-text-muted:  rgba(232, 230, 224, 0.50);
+    --theme-accent:      #C9A96E;
+    --theme-accent-2:    #8A6D3B;
+    --theme-btn-bg:      transparent;
+    --theme-btn-text:    #C9A96E;
+    --theme-btn-hover:   #C9A96E;
+    --theme-nav-bg:      rgba(8, 8, 8, 0.85);
+    --theme-nav-text:    #E8E6E0;
+    --theme-footer-bg:   #060606;
+
+    /* ── Typography (Ultra-refined) ── */
+    --theme-font-heading: 'Cormorant Garamond', Georgia, serif;
+    --theme-font-body:    'Inter', system-ui, sans-serif;
+    --theme-heading-weight:  300;
+    --theme-letter-spacing:  0.05em;
+
+    /* ── Layout & Spacing (Extreme breathing room) ── */
+    --theme-section-py:   140px;
+    --theme-radius:       0px;
+    --theme-radius-btn:   0px;
+    --theme-radius-card:  2px;
+
+    /* ── Shadows (Subtle atmospheric depth) ── */
+    --theme-shadow-sm:    0 4px 20px rgba(0,0,0,0.4);
+    --theme-shadow-md:    0 12px 50px rgba(0,0,0,0.6);
+    --theme-shadow-lg:    0 30px 90px rgba(0,0,0,0.8);
+
+    /* ── Transitions ── */
+    --theme-transition:   all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="theme-cinematic"] body {
+    font-family: var(--theme-font-body);
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    line-height: 1.9;
+    font-weight: 300;
+    font-size: 0.92rem;
+    letter-spacing: 0.025em;
+}
+
+[data-theme="theme-cinematic"] h1,
+[data-theme="theme-cinematic"] h2,
+[data-theme="theme-cinematic"] h3,
+[data-theme="theme-cinematic"] h4,
+[data-theme="theme-cinematic"] h5,
+[data-theme="theme-cinematic"] h6 {
+    font-family: var(--theme-font-heading);
+    font-weight: var(--theme-heading-weight);
+    color: var(--theme-text);
+    letter-spacing: var(--theme-letter-spacing);
+    line-height: 1.15;
+}
+
+/* ── Scaled up headings for more drama ── */
+[data-theme="theme-cinematic"] h1 { font-size: clamp(3.5rem, 7vw, 7.5rem); }
+[data-theme="theme-cinematic"] h2 { font-size: clamp(2.5rem, 5vw, 5rem); }
+
+/* ── Navbar: dark with blur ── */
+[data-theme="theme-cinematic"] #globalNavbar {
+    background: linear-gradient(to bottom, rgba(8,8,8,0.9), rgba(8,8,8,0)) !important;
+}
+[data-theme="theme-cinematic"] #globalNavbar.scrolled {
+    background: rgba(8,8,8,0.92) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid var(--theme-border) !important;
+    box-shadow: none !important;
+}
+[data-theme="theme-cinematic"] #globalNavbar .nav-link,
+[data-theme="theme-cinematic"] #globalNavbar.scrolled .nav-link,
+[data-theme="theme-cinematic"] #globalNavbar.navbar-transparent .nav-link {
+    color: rgba(232, 230, 224, 0.75) !important;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    font-weight: 400;
+    text-shadow: none !important;
+}
+[data-theme="theme-cinematic"] #globalNavbar .nav-link:hover {
+    color: var(--theme-accent) !important;
+    opacity: 1 !important;
+}
+[data-theme="theme-cinematic"] #globalNavbar .navbar-brand span {
+    color: var(--theme-text) !important;
+    font-family: var(--theme-font-heading);
+    font-size: 1.6rem !important;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+}
+
+/* ── Glowing accent underline on nav links ── */
+[data-theme="theme-cinematic"] .nav-link::after {
+    display: block !important;
+    background-color: var(--theme-accent);
+    height: 1px;
+}
+
+/* ── Sections ── */
+[data-theme="theme-cinematic"] .section {
+    padding: var(--theme-section-py) 0;
+    background-color: var(--theme-bg);
+    position: relative;
+}
+
+[data-theme="theme-cinematic"] .section:nth-child(even) {
+    background-color: var(--theme-bg-alt);
+}
+
+/* ── Section title: gold accent underline ── */
+[data-theme="theme-cinematic"] .section-title {
+    font-size: 3.5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--theme-text);
+}
+[data-theme="theme-cinematic"] .section-title::after {
+    background: linear-gradient(90deg, var(--theme-accent), transparent);
+    height: 1px;
+}
+
+/* ── Buttons: borderline glow ── */
+[data-theme="theme-cinematic"] .btn-premium {
+    background: transparent;
+    border: 1px solid rgba(201, 169, 110, 0.4);
+    color: var(--theme-accent);
+    border-radius: var(--theme-radius-btn);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 14px 44px;
+    font-size: 0.72rem;
+    font-family: var(--theme-font-body);
+    font-weight: 400;
+    transition: var(--theme-transition);
+    position: relative;
+    overflow: hidden;
+}
+[data-theme="theme-cinematic"] .btn-premium::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--theme-accent);
+    opacity: 0;
+    transition: var(--theme-transition);
+    z-index: 0;
+}
+[data-theme="theme-cinematic"] .btn-premium:hover {
+    color: var(--theme-bg);
+    border-color: var(--theme-accent);
+    box-shadow: 0 0 30px rgba(201,169,110,0.25);
+}
+[data-theme="theme-cinematic"] .btn-premium:hover::before { opacity: 1; }
+[data-theme="theme-cinematic"] .btn-premium span { position: relative; z-index: 1; }
+
+/* ── Cards: ghost cards with faint border ── */
+[data-theme="theme-cinematic"] .premium-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--theme-radius-card);
+    box-shadow: none;
+    transition: var(--theme-transition);
+    backdrop-filter: blur(10px);
+}
+[data-theme="theme-cinematic"] .premium-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(201,169,110,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* ── Hero: full-bleed cinematic ── */
+[data-theme="theme-cinematic"] .hero {
+    background-color: var(--theme-bg);
+    min-height: 100vh;
+}
+[data-theme="theme-cinematic"] .hero-title {
+    font-size: clamp(4rem, 9vw, 9rem);
+    letter-spacing: 0.03em;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--theme-text);
+}
+[data-theme="theme-cinematic"] .hero-subtitle {
+    color: var(--theme-accent);
+    letter-spacing: 0.3em;
+    font-size: 0.75rem;
+    font-family: var(--theme-font-body);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+/* ── Portfolio overlay ── */
+[data-theme="theme-cinematic"] .phoenix-overlay {
+    background: linear-gradient(135deg, rgba(8,8,8,0.7) 0%, rgba(201,169,110,0.12) 100%);
+}
+[data-theme="theme-cinematic"] .gallery-overlay {
+    background: rgba(8,8,8,0.7);
+}
+
+/* ── Footer ── */
+[data-theme="theme-cinematic"] .premium-footer {
+    background-color: var(--theme-footer-bg);
+    border-top: 1px solid var(--theme-border);
+}
+[data-theme="theme-cinematic"] .footer-logo { color: var(--theme-text); font-family: var(--theme-font-heading); font-size: 2.2rem; font-weight: 300; }
+[data-theme="theme-cinematic"] .footer-link { color: var(--theme-text-muted); }
+[data-theme="theme-cinematic"] .footer-link:hover { color: var(--theme-accent); }
+
+/* ── Service Icon ── */
+[data-theme="theme-cinematic"] .service-icon { color: var(--theme-accent); }
+
+/* ── Text colors ── */
+[data-theme="theme-cinematic"] .text-muted { color: var(--theme-text-muted) !important; }
+[data-theme="theme-cinematic"] p { color: var(--theme-text-muted); }
